@@ -1,0 +1,28 @@
+include(FetchContent)
+
+FetchContent_Declare(
+    Catch2
+    GIT_REPOSITORY https://github.com/catchorg/Catch2.git
+    GIT_TAG v3.7.1
+    GIT_SHALLOW TRUE
+)
+FetchContent_MakeAvailable(Catch2)
+
+add_executable(PluginTests
+    PluginProcessorTest.cpp
+    DspOscillatorTest.cpp
+)
+
+target_include_directories(PluginTests
+    PRIVATE
+        $<TARGET_PROPERTY:${PROJECT_NAME},INCLUDE_DIRECTORIES>
+)
+
+target_link_libraries(PluginTests
+    PRIVATE
+        ${PROJECT_NAME}
+        Catch2::Catch2WithMain
+        juce::juce_recommended_config_flags
+)
+
+add_test(NAME PluginTests COMMAND PluginTests)
