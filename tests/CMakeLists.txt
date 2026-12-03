@@ -10,6 +10,12 @@ FetchContent_MakeAvailable(Catch2)
 
 add_executable(PluginTests
     PluginProcessorTest.cpp
+    DspOscillatorTest.cpp
+)
+
+target_include_directories(PluginTests
+    PRIVATE
+        $<TARGET_PROPERTY:${PROJECT_NAME},INCLUDE_DIRECTORIES>
 )
 
 target_link_libraries(PluginTests

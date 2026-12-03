@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.22)
 
-project(bass_icinstinct VERSION 0.1.0 LANGUAGES C CXX)
+project(bass_icinstinct VERSION 0.2.0 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -37,10 +37,13 @@ juce_generate_juce_header(${PROJECT_NAME})
 
 target_sources(${PROJECT_NAME}
     PRIVATE
+        source/Parameters.h
         source/PluginProcessor.cpp
         source/PluginProcessor.h
         source/PluginEditor.cpp
         source/PluginEditor.h
+        source/dsp/AnalogDrift.h
+        source/dsp/PolyBlepOscillator.h
         source/dsp/SynthVoice.h
 )
 
